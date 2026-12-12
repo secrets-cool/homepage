@@ -1,12 +1,29 @@
-<script>
+<script module lang="ts">
+  import type { Language, Messages } from './i18n.ts'
+
+  export const themes = ['light', 'dark'] as const
+  export const languages = ['zh-CN', 'en'] as const satisfies readonly Language[]
+  type Theme = typeof themes[number]
+  export type Preference = ['theme', Theme] | ['language', Language]
+</script>
+
+<script lang="ts">
   import Icon from './Icon.svelte'
-  let { t, theme, language, setPreference } = $props()
+
+  interface Props {
+    t: Messages
+    theme: Theme
+    language: Language
+    setPreference: (...args: Preference) => void
+  }
+
+  let { t, theme, language, setPreference }: Props = $props()
 </script>
 
 <fieldset>
   <legend>{t.theme}</legend>
   <div class="segments">
-    {#each ['light', 'dark'] as option}
+    {#each themes as option}
       <button aria-pressed={theme === option} onclick={() => setPreference('theme', option)}>
         <Icon name={option} size={18} />{t[option]}
       </button>
@@ -16,7 +33,7 @@
 <fieldset>
   <legend>{t.language}</legend>
   <div class="segments">
-    {#each ['zh-CN', 'en'] as option}
+    {#each languages as option}
       <button lang={option} aria-pressed={language === option} onclick={() => setPreference('language', option)}>
         {option === 'en' ? 'English' : '简体中文'}
       </button>

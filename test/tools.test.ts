@@ -1,10 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { password, maxLength } from '../src/password.js'
-import { digest } from '../src/hash.js'
-import { cipher, keyBytes } from '../src/cipher.js'
-import { systemLanguage } from '../src/i18n.js'
+import { password, maxLength } from '../src/password.ts'
+import { digest } from '../src/hash.ts'
+import { cipher, keyBytes } from '../src/cipher.ts'
+import { systemLanguage } from '../src/i18n.ts'
 
 test('password defaults and special character handling match main', () => {
   assert.equal(password('', 'md5', 'base64', 'none', 10), '')
@@ -27,7 +27,7 @@ test('length limits exclude impossible Base64 rehashes', () => {
 
 test('all digests retain the lowercase 0x prefix and exact UTF-8 input', () => {
   const text = '  example\n示例🔑 '
-  for (const method of ['md5', 'sha1', 'sha224', 'sha256', 'sha512']) {
+  for (const method of ['md5', 'sha1', 'sha224', 'sha256', 'sha512'] as const) {
     const expected = createHash(method).update(text).digest('hex')
     assert.equal(digest(text, method, false), '0x' + expected)
     assert.equal(digest(text, method, true), '0x' + expected.toUpperCase())

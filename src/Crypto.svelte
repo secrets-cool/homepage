@@ -1,10 +1,13 @@
-<script>
+<script lang="ts">
   import Result from './Result.svelte'
   import Secret from './Secret.svelte'
   import Icon from './Icon.svelte'
-  import { cipher } from './cipher.js'
-  let { t } = $props()
-  let mode = $state('encrypt')
+  import { cipher, type CipherMode } from './cipher.ts'
+  import type { Messages } from './i18n.ts'
+
+  const modes: CipherMode[] = ['encrypt', 'decrypt']
+  let { t }: { t: Messages } = $props()
+  let mode = $state<CipherMode>('encrypt')
   let input = $state('')
   let key = $state('')
   let result = $state('')
@@ -12,7 +15,7 @@
   const supported = !!window.crypto?.subtle
   const encoder = new TextEncoder()
 
-  function switchMode(next) {
+  function switchMode(next: CipherMode) {
     if (mode === next) return
     if (result) input = result
     mode = next
@@ -27,12 +30,12 @@
       value => { if (current) result = value },
       () => { if (current) failed = true }
     )
-    return () => current = false
+    return () => { current = false }
   })
 </script>
 
 <div class="segments">
-  {#each ['encrypt', 'decrypt'] as action}
+  {#each modes as action}
     <button aria-pressed={mode === action} onclick={() => switchMode(action)}>
       <Icon name={action === 'encrypt' ? 'crypto' : 'password'} size={17} />{t[action]}
     </button>

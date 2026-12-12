@@ -1,8 +1,18 @@
-<script>
+<script lang="ts">
   import Icon from './Icon.svelte'
-  let { t, label, placeholder, value = $bindable(), maxlength } = $props()
+  import type { Messages } from './i18n.ts'
+
+  interface Props {
+    t: Messages
+    label: string
+    placeholder: string
+    value: string
+    maxlength?: number
+  }
+
+  let { t, label, placeholder, value = $bindable(), maxlength }: Props = $props()
   let visible = $state(false)
-  let input
+  let input: HTMLInputElement
 </script>
 
 <div>

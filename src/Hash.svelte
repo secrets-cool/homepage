@@ -1,10 +1,12 @@
-<script>
+<script lang="ts">
   import Icon from './Icon.svelte'
   import Result from './Result.svelte'
-  import { digest } from './hash.js'
-  let { t } = $props()
+  import { digest, type HashMethod } from './hash.ts'
+  import type { Messages } from './i18n.ts'
+
+  let { t }: { t: Messages } = $props()
   let input = $state('')
-  let method = $state('md5')
+  let method = $state<HashMethod>('md5')
   let uppercase = $state(false)
 </script>
 

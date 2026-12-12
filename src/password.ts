@@ -5,15 +5,20 @@ import hex from 'crypto-js/enc-hex.js'
 
 const hashes = { md5, sha256 }
 const encodings = { base64, hex }
+export type PasswordHash = keyof typeof hashes
+export type Format = keyof typeof encodings
+export type Handling = 'none' | 'filter' | 'multiround'
 
-export function maxLength(hash, format, process) {
+export function maxLength(hash: PasswordHash, format: Format, process: Handling): number {
   const bytes = hash === 'md5' ? 16 : 32
   if (format === 'hex') return bytes * 2
   // Base64 padding can never pass the alphanumeric check.
   return process === 'none' ? 4 * Math.ceil(bytes / 3) : Math.ceil(bytes * 8 / 6)
 }
 
-export function password(input, hash, format, process, length) {
+export function password(
+  input: string, hash: PasswordHash, format: Format, process: Handling, length: number
+): string {
   if (!input) return ''
   if (!Number.isInteger(length) || length < 1 || length > maxLength(hash, format, process)) {
     throw new RangeError('Invalid length')

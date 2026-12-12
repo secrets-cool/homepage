@@ -1,6 +1,6 @@
 # secrets.cool
 
-一个用 Svelte 构建的静态工具站。密码计算、文本哈希和 AES-CBC 加解密均在浏览器内完成。只有手动选择的语言和主题写入 `localStorage`，分别使用 `ui.language` 和 `ui.theme`。
+一个用 Svelte 5 和 TypeScript 构建的静态工具站。密码计算、文本哈希和 AES-CBC 加解密均在浏览器内完成。只有手动选择的语言和主题写入 `localStorage`，分别使用 `ui.language` 和 `ui.theme`。
 
 ## 本地运行
 
@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-`npm test` 运行兼容性测试。`npm run build` 生成可直接部署的 `dist/` 目录，使用 `npm run preview` 预览。部署时使用 HTTPS，以便浏览器提供 Web Crypto 和剪贴板 API。
+`npm run check` 对组件、工具函数和测试执行严格类型检查。`npm test` 运行兼容性测试。`npm run build` 生成可直接部署的 `dist/` 目录，使用 `npm run preview` 预览。部署时使用 HTTPS，以便浏览器提供 Web Crypto 和剪贴板 API。
 
 ## 与 main 的兼容性
 
