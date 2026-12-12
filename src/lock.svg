@@ -1,0 +1,59 @@
+<svg viewBox="0 0 220 158" xmlns="http://www.w3.org/2000/svg" fill="none">
+  <defs>
+    <linearGradient id="body" x1=".12" y1="0" x2=".87" y2="1">
+      <stop stop-color="#bfa6ff"/><stop offset=".26" stop-color="#956aff"/>
+      <stop offset=".67" stop-color="#7746f8"/><stop offset="1" stop-color="#5929de"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#a589ff"/><stop offset=".27" stop-color="#7645f6"/>
+      <stop offset=".91" stop-color="#5021ce"/><stop offset="1" stop-color="#835aff"/>
+    </linearGradient>
+    <linearGradient id="steel">
+      <stop stop-color="#8a81ca"/><stop offset=".15" stop-color="#efedff"/>
+      <stop offset=".43" stop-color="#fff"/><stop offset=".73" stop-color="#b2abec"/><stop offset="1" stop-color="#7a72c5"/>
+    </linearGradient>
+    <linearGradient id="shine" x1=".5" y1="0" x2=".5" y2="1">
+      <stop stop-color="#fff"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#6044b9" stop-opacity=".6"/>
+    </linearGradient>
+    <linearGradient id="tile" x1=".3" y1="0" x2=".6" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#eceaff"/>
+    </linearGradient>
+    <filter id="blur" x="-50%" y="-90%" width="200%" height="300%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <path id="arch" d="M-26 4v-20a26 26 0 0 1 52 0V4"/>
+    <path id="spark" d="M0-9C1-2 2-1 8 0 2 1 1 2 0 9-1 2-2 1-8 0-2-1-1-2 0-9" />
+    <path id="star" d="M0-5V5M-4.33-2.5l8.66 5m-8.66 0 8.66-5" />
+  </defs>
+  <g stroke="#ac93ff" opacity=".48" transform="rotate(-22 112 80)">
+    <ellipse cx="112" cy="80" rx="101" ry="46" stroke-dasharray="3 5"/>
+    <ellipse cx="112" cy="80" rx="86" ry="60" opacity=".55"/>
+  </g>
+  <circle cx="45" cy="52" r="3" fill="#b29aff"/>
+  <circle cx="178" cy="119" r="3.5" fill="#926aff"/>
+  <use href="#spark" transform="translate(64 32)" fill="#8960fb"/>
+  <use href="#spark" transform="translate(185 58) scale(1.25)" fill="#926aff"/>
+  <use href="#spark" transform="translate(196 43) scale(.61)" fill="#b499ff"/>
+  <use href="#spark" transform="translate(34 87) scale(.55)" fill="#8c62fd"/>
+  <ellipse cx="116" cy="139" rx="54" ry="5" fill="#7642d3" opacity=".24" filter="url(#blur)"/>
+  <g transform="translate(126 70) rotate(12)">
+    <g stroke-width="13">
+      <use href="#arch" stroke="#7166b8" transform="translate(2 1)" stroke-width="15"/>
+      <use href="#arch" stroke="url(#steel)"/>
+      <use href="#arch" stroke="url(#shine)"/>
+    </g>
+    <rect x="-46" y="-7" width="95" height="72" rx="17" fill="url(#edge)"/>
+    <rect x="-46" y="-7" width="88" height="69" rx="16" fill="url(#body)" stroke="url(#shine)" stroke-width="1.5"/>
+    <path d="M-6 26a9 9 0 1 1 9 0L6 38q0 3-3 3h-9q-3 0-3-3Z" fill="#34179a" stroke="#a389fc" stroke-width="1.5"/>
+  </g>
+  <g transform="translate(22 103) rotate(-10)">
+    <rect x="0" y="5" width="85" height="33" rx="11" fill="#4822ac" opacity=".32" filter="url(#blur)"/>
+    <rect y="2" width="85" height="33" rx="11" fill="#cdc4ff"/>
+    <rect width="85" height="32" rx="10" fill="url(#tile)" stroke="white" stroke-width="1.6"/>
+    <g stroke="#7244e9" stroke-width="2.5" stroke-linecap="round">
+      <use href="#star" x="17" y="16"/><use href="#star" x="34" y="16"/>
+      <use href="#star" x="51" y="16"/><use href="#star" x="68" y="16"/>
+    </g>
+  </g>
+</svg>
